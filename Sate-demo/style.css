@@ -1,0 +1,81 @@
+:root{
+  color-scheme:light;
+  --forest:#153b30; --forest-2:#1f5041; --milk:#fbf8f0; --pistachio:#dbe8c4;
+  --apricot:#ff9d5c; --ink:#17271f; --muted:#5b6b60; --white:#fff;
+  --display:"Yeseva One",Georgia,serif; --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--milk);color:var(--ink);font:400 17px/1.65 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+h3{font-size:1.5rem}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--apricot);outline-offset:3px}
+
+/* Шапка */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:11}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--forest);color:var(--milk)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 20px;padding-block:16px}
+.logo{font-family:var(--display);font-size:1.6rem;text-decoration:none}
+.top nav{display:flex;gap:24px;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--apricot)}
+
+/* Перший екран */
+.hero{background:var(--forest);color:var(--milk)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-block:56px 0}
+.hero-text{align-self:center;padding-bottom:64px}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+h1 em{font-style:normal;color:var(--apricot)}
+.hero p{max-width:40ch;margin:24px 0 32px;color:var(--pistachio);font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 28px;border-radius:50px;font-weight:700;text-decoration:none;background:var(--apricot);color:var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--milk);box-shadow:inset 0 0 0 2px var(--forest-2)}
+#status{display:block;margin-top:28px;font-weight:600;font-size:.95rem}
+.window{background:var(--pistachio);border-radius:999px 999px 0 0;padding:48px 24px 0;width:100%;max-width:400px;justify-self:center}
+.window svg{display:block;width:100%}
+.steam{animation:steam 3.5s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-10px);opacity:.45}}
+
+/* Переваги */
+.perks{background:var(--apricot)}
+.perks .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:18px;font-weight:700}
+
+section{padding-block:96px 0}
+.lead{color:var(--muted);max-width:48ch;margin:12px 0 0}
+
+/* Меню */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{background:var(--white);border-radius:28px;padding:32px;min-width:0}
+.card.green{background:var(--pistachio)}
+ul{list-style:none;padding:0;margin:20px 0 0}
+li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+li i{flex:1;min-width:16px;border-bottom:2px dotted rgba(21,59,48,.22)}
+li small{color:var(--muted)}
+li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Про нас */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{margin:20px 0 0}
+.quote{background:var(--forest);color:var(--milk);border-radius:200px 200px 28px 28px;padding:72px 36px 48px;min-height:340px;display:grid;place-content:center;text-align:center;font:400 1.9rem/1.3 var(--display)}
+
+/* Контакти */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--forest);color:var(--milk);border-radius:36px;padding:clamp(28px,5vw,56px);margin-top:96px}
+.visit h2{grid-column:1/-1}
+.visit h3{color:var(--apricot)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin:16px 0 0}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.copy{font:600 .85rem var(--body);background:none;color:var(--milk);border:2px solid var(--forest-2);border-radius:30px;padding:5px 14px;cursor:pointer}
+footer .wrap{padding-block:32px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .hero .wrap,.menu,.about,.visit{grid-template-columns:1fr}
+  .hero-text{padding-bottom:8px}
+  .card{padding:24px 20px}
+  section{padding-block:64px 0}
+  .visit{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam{animation:none}.btn{transition:none}}
